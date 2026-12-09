@@ -54,7 +54,8 @@ Source text is not a visual proof. GohuFont, NotoText, fallback fonts, zero-widt
 | Bluetooth | `(˓✟˒)` | Taskbar |
 | Hospital phone / intercom / reports / attention | `☎︎` / `🎙︎` / `🗒︎` / `⚠︎` | Distinct functions |
 | Combi / Search / Display | `°⋆ꙮ๋࣭⭑.` / `🔎︎` / `󰍹` | Their specific contexts |
-| Close / Remove | `×` | **U+00D7**, not `x`, `X`, `✕` or `✖` |
+| Close / Dismiss (standard widget header) | `༒︎` | **U+0F12 U+FE0E** (Tibetan mark + text variation selector); shared `CrossCloseButton` |
+| Remove-from-list | `×` | **U+00D7**, contextual; not automatically a widget close control |
 
 Shared characters can have **intentionally different contextual meanings**: `🗄` (Files/Library), `🛠` (Toolbox/Local Control), `🌡` (Thermal/Weather), `⚠︎` (attention/protected/risky), and `⇄` (CPU++ SWAP versus old PR artwork). Do not treat these as automatic collisions.
 
@@ -135,7 +136,7 @@ The Kill family also includes main long-gun `(-_•)︻デ═一`, rifle compone
 
 **Menu-open is not the same as hunting-in-progress.** A hunt can run while its status window is hidden. Do not latch the gun to continuous firing merely because a background operation is active; conversely do not return to neutral merely because the pointer left an open menu.
 
-This applies to main AppControl KILL rail, Normal/Hunter mode selection and its Favorites copies, mini Kill category controls, Kill All/Hogs/Mice and their contextual menu-owning triggers, and the related App/Window/Tab/Run/Hidden/task actions **where the interaction has an associated open surface**. One-shot action controls still need their first click firing expression; don't invent a persistent menu state where none exists. Keep each gun/rifle/animal composition and the operator-approved expressive `"CLOSE" TAB` Kill gun **instead of replacing it with `×`**.
+This applies to main AppControl KILL rail, Normal/Hunter mode selection and its Favorites copies, mini Kill category controls, Kill All/Hogs/Mice and their contextual menu-owning triggers, and the related App/Window/Tab/Run/Hidden/task actions **where the interaction has an associated open surface**. One-shot action controls still need their first click firing expression; don't invent a persistent menu state where none exists. Keep each gun/rifle/animal composition and the operator-approved expressive `"CLOSE" TAB` Kill gun **instead of replacing it with the generic close glyph**.
 
 **Safety boundary:** Visual gun firing is not process termination authority. All destructive confirmations, protected-process checks, favorites protections, SIGTERM behavior and background hunting lifecycles must remain unchanged by presentation fixes.
 
@@ -148,7 +149,8 @@ A non-clickable **running-hunt status title** remains a separate pending design 
 - Intentional **warning / attention / exclamation-sign artwork** in AppControl should use the exact text-style `⚠︎`, including places where different exclamation glyphs currently appear in one menu.
 - **Ordinary sentence-ending `!` is allowed**, including `Run Command, Run!` and `All Your Favorites!`. This later operator clarification **supersedes** an earlier overly broad "replace all visible !" transcription.
 - Do not rewrite QML logical `!`, shell/Python syntax, data, logs or third-party strings in pursuit of a visual sign rule.
-- `×` (U+00D7) is approved for **both Close/Dismiss and Remove-from-list**. In the newly expanded red-button family, an ordinary **Close/Dismiss** control takes the red exit-action identity; an `×` that only removes an item from a list remains contextual rather than automatically red. Neither meaning forces generic `×` into the intentionally gun-themed AppControl Close Tab action.
+- **Operator update (2026-12-09):** The standard widget header **Close/Dismiss** glyph is now `༒︎`, superseding the former `×` for this role. Preserve the exact sequence **U+0F12 TIBETAN MARK RGYA GRAM SHAD + U+FE0E VARIATION SELECTOR-15** (QML literal `\u0F12\uFE0E`). Source reference: [CameraW.qml](https://github.com/kudokudo1/The-Post-Apollo-Project/blob/7246b13f9b44911a89ef419f6f7d8ea8112d2731/widgets/CameraW.qml) uses [CrossCloseButton.qml](https://github.com/kudokudo1/The-Post-Apollo-Project/blob/7246b13f9b44911a89ef419f6f7d8ea8112d2731/components/CrossCloseButton.qml). Reuse the shared component and preserve its text-style selector, font fallback and optical centering; do not substitute a visually similar dagger or cross.
+- Ordinary **Close/Dismiss** retains the red exit-action identity. `×` (U+00D7) remains the contextual Remove-from-list glyph and a legacy close/rollback glyph; this amendment does not authorize a mass migration or removal of existing exceptions. Neither glyph replaces the intentionally gun-themed AppControl Close Tab action. Close is not destructive authority.
 - A shared operation name does not justify flattening its contextual visual identity. Examples: GitHub Library versus Files; Flatpak selector versus launch action; action face versus volume status face.
 
 ## 8 // COLOR AND INTERACTION ARE INDEPENDENT AXES
