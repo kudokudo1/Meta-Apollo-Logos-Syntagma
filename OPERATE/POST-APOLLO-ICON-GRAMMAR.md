@@ -249,6 +249,15 @@ A module's color affects the *whole dock*, including plausible dynamic states, n
 
 Semantically plausible recoloring or relocation may still break layout, glow density or color rhythm. Check the whole local neighbor chain before changing one item; preserve justified exceptions and don't flatten independent layers.
 
+### 8.4 // SEMANTIC MODULE BORDERS
+
+**Operator decision (2026-12-08):** dock modules may carry a 1px semantic border that grounds the module. The border is an independent layer (§8.1): it need not match artwork, fill or dock glow (Company: yellow border over blue glow).
+
+- **Idle:** the module's chosen border color, with its own glow color (white border + cyan glow is valid). Fixed, or live where the module already carries a live meaning: Network follows its Wi-Fi tier color; Volume follows its % text color; Media follows the middle CAVA stop (orange idle, blue playing).
+- **Hover / press / open:** ActionButton rules, as on the Projector and Tomograph docks: hover orange, press magenta, **every border magenta while open**.
+- **Exceptions:** Weather has no border until its layered semantics are settled by the operator. Choices marked *test* (Apollo Hub, Forest) are provisional.
+- **Implementation:** Post-Apollo `DockButton` (`borderEnabled`, `normalBorderColor`, `normalBorderGlowColor`); new modules opt in rather than hand-drawing borders.
+
 ## 9 // MAINTENANCE, IMPLEMENTATION AND VERIFICATION
 
 - **Rule provenance:** operator icon review (23 Pass-1 and 28 Pass-2 approved entries), subsequent Windows → Tabs and Close decisions, Git/GitHub and SSH replacement selections, source inventory and consistency checks, and 2026-10-10 Hunter/exception clarifications. These are *review entries*, not unique glyph counts. The full working inventory remains a living Nurse 3a artifact.
