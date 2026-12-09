@@ -14,3 +14,10 @@ This file records meaningful changes to the shared rules interface; Git preserve
 ## UNRELEASED
 
 Future rule changes should record scope, decision, provenance and compatibility impact.
+
+### 2026-12-08 // CLOSE GLYPH: `×` → `༒︎`
+
+- **Scope:** `OPERATE/POST-APOLLO-ICON-GRAMMAR.md` §2 and §7.
+- **Decision:** the operator's new Close button is the sword/dagger mark `༒︎` (U+0F12 + U+FE0E), already implemented in Post-Apollo `components/CrossCloseButton.qml`. The old `×` Close rule is superseded.
+- **Provenance:** operator voice direction, 2026-12-08.
+- **Compatibility:** Remove-from-list and notification dismiss keep `×` pending an operator decision. Existing `CloseButton.qml` callers are migration backlog, not part of this rule change.

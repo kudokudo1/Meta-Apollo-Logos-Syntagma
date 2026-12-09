@@ -54,7 +54,8 @@ Source text is not a visual proof. GohuFont, NotoText, fallback fonts, zero-widt
 | Bluetooth | `(˓✟˒)` | Taskbar |
 | Hospital phone / intercom / reports / attention | `☎︎` / `🎙︎` / `🗒︎` / `⚠︎` | Distinct functions |
 | Combi / Search / Display | `°⋆ꙮ๋࣭⭑.` / `🔎︎` / `󰍹` | Their specific contexts |
-| Close / Remove | `×` | **U+00D7**, not `x`, `X`, `✕` or `✖` |
+| Close (window / widget) | `༒︎` | **U+0F12 + U+FE0E** (text-style sword/dagger mark); not `×`, `x`, `X`, `✕` or `✖`. Component: `CrossCloseButton.qml`. Superseded `×` — see §7 |
+| Remove-from-list | `×` | **U+00D7**, not `x`, `X`, `✕` or `✖`; not yet moved to the new Close glyph (pending operator decision) |
 
 Shared characters can have **intentionally different contextual meanings**: `🗄` (Files/Library), `🛠` (Toolbox/Local Control), `🌡` (Thermal/Weather), `⚠︎` (attention/protected/risky), and `⇄` (CPU++ SWAP versus old PR artwork). Do not treat these as automatic collisions.
 
@@ -148,7 +149,9 @@ A non-clickable **running-hunt status title** remains a separate pending design 
 - Intentional **warning / attention / exclamation-sign artwork** in AppControl should use the exact text-style `⚠︎`, including places where different exclamation glyphs currently appear in one menu.
 - **Ordinary sentence-ending `!` is allowed**, including `Run Command, Run!` and `All Your Favorites!`. This later operator clarification **supersedes** an earlier overly broad "replace all visible !" transcription.
 - Do not rewrite QML logical `!`, shell/Python syntax, data, logs or third-party strings in pursuit of a visual sign rule.
-- `×` (U+00D7) is approved for **both Close/Dismiss and Remove-from-list**. Neither meaning forces generic `×` into the intentionally gun-themed AppControl Close Tab action.
+- **Operator decision (2026-12-08): the ordinary Close control is the sword/dagger mark `༒︎`** (U+0F12 TIBETAN MARK RGYA GRAM SHAD + U+FE0E VARIATION SELECTOR-15), implemented once in Post-Apollo's `components/CrossCloseButton.qml`. It **supersedes** the old `×` Close and the old `CloseButton.qml`. Keep the variation selector (write it as `༒︎` in QML so editors can't strip it). The glyph renders from a fallback font, so trust the component's measured optical offsets rather than re-centering by eye. It may look like a plain sword or dagger in some fonts; it is still the Close glyph, never an X.
+- New widgets and modules use `CrossCloseButton` with **no per-caller glyph override**. Do not reintroduce `×` or `CloseButton` on a close control.
+- `×` (U+00D7) **remains** for Remove-from-list and single-notification dismiss until the operator decides otherwise. Neither Close nor Remove forces its glyph into the intentionally gun-themed AppControl Close Tab action.
 - A shared operation name does not justify flattening its contextual visual identity. Examples: GitHub Library versus Files; Flatpak selector versus launch action; action face versus volume status face.
 
 ## 8 // COLOR AND INTERACTION ARE INDEPENDENT AXES
